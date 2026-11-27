@@ -9,6 +9,7 @@ builder.Services.AddControllers();
 builder.Services.AddOpenApi();
 
 builder.Services.AddMemoryCache();
+builder.Services.AddSingleton<ICaptchaProjectStore, InMemoryCaptchaProjectStore>();
 builder.Services.AddScoped<ICaptchaChallengeService, CaptchaChallengeService>();
 
 builder.Services.AddCors(options =>
