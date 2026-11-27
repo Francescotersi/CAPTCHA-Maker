@@ -1,0 +1,21 @@
+services:
+  backend:
+    build: ./backend
+    container_name: captchaMaker_backend
+    restart: unless-stopped
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports: 
+      - "5144:8080"
+
+  frontend:
+    build: ./frontend
+    container_name: captchaMaker_frontend
+    restart: unless-stopped
+    ports: 
+      - "4200:4200"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    depends_on:
+      - backend
